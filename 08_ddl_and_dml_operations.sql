@@ -1,0 +1,16 @@
+ALTER TABLE amazon_sales RENAME COLUMN product_category TO category;
+ALTER TABLE amazon_sales ADD COLUMN delivery_partner VARCHAR(50);
+SELECT category FROM amazon_sales GROUP BY category HAVING AVG(total_revenue) > 10000 AND MAX(total_revenue) < 10000;
+SELECT * FROM amazon_sales ORDER BY total_revenue DESC LIMIT 10 OFFSET 15;
+SELECT * FROM amazon_sales ORDER BY category NOT REGEXP '^[AEIOU]' AND category NOT LIKE '%n';
+SELECT * FROM amazon_sales WHERE quantity_sold BETWEEN 3 AND 5;
+SELECT * FROM amazon_sales WHERE price > (SELECT AVG(price) FROM amazon_sales);
+SELECT * FROM amazon_sales WHERE discount_percent < 10;
+SELECT * FROM amazon_sales ORDER BY total_revenue ASC LIMIT 10; 
+SELECT * FROM amazon_sales WHERE category LIKE '% %';
+SELECT * FROM amazon_sales WHERE category REGEXP '[aeiou]';
+SELECT * FROM amazon_sales WHERE category NOT REGEXP '[0-9]';
+SELECT customer_region, SUM(total_revenue) FROM amazon_sales GROUP BY customer_region HAVING SUM(total_revenue) > 820000;
+SELECT category, AVG(total_revenue) FROM amazon_sales GROUP BY category ORDER BY category DESC LIMIT 5;
+SELECT * FROM amazon_sales WHERE discounted_price = (SELECT MIN(discounted_price) FROM amazon_sales);
+SELECT * FROM amazon_sales ORDER BY price DESC LIMIT 10;

@@ -1,0 +1,11 @@
+SELECT customer_region, SUM(total_revenue), COUNT(*) FROM amazon_sales GROUP BY customer_region HAVING SUM(total_revenue) > 500000 AND COUNT(*) > 50 AND MAX(order_date) >= CURDATE() - INTERVAL 90 DAY;
+SELECT category, AVG(price), SUM(quantity_sold), SUM(total_revenue) FROM amazon_sales GROUP BY category HAVING AVG(price) > 5000 AND SUM(quantity_sold) > 500 AND SUM(total_revenue) > 200000;
+SELECT customer_region, SUM(total_revenue), AVG(total_revenue), SUM(quantity_sold), AVG(quantity_sold) FROM amazon_sales GROUP BY customer_region HAVING SUM(total_revenue) > AVG(total_revenue) OR SUM(quantity_sold) < AVG(quantity_sold);
+SELECT category, MAX(total_revenue), AVG(total_revenue), MIN(total_revenue) FROM amazon_sales GROUP BY category HAVING MAX(total_revenue) > AVG(total_revenue) AND MIN(total_revenue) < 1000;
+SELECT customer_region, SUM(total_revenue), COUNT(*) FROM amazon_sales WHERE order_date = 2023 GROUP BY customer_region HAVING COUNT(*) < 10 ORDER BY customer_region DESC LIMIT 5;
+SELECT MONTH(order_date), SUM(total_revenue), COUNT(*) FROM amazon_sales GROUP BY MONTH(order_date) HAVING COUNT(*) > 20 ORDER BY SUM(total_revenue) DESC LIMIT 3;
+SELECT category, SUM(price), AVG(price), SUM(quantity_sold), AVG(quantity_sold) FROM amazon_sales GROUP BY category HAVING SUM(price) > AVG(price) AND SUM(quantity_sold) > AVG(quantity_sold) AND category LIKE 'S%';
+SELECT customer_region, SUM(total_revenue), AVG(total_revenue), SUM(quantity_sold) FROM amazon_sales GROUP BY customer_region HAVING SUM(total_revenue) BETWEEN 200000 AND 1000000 AND SUM(quantity_sold) > 20 AND AVG(total_revenue) > 5000;
+SELECT product_id, SUM(total_revenue) FROM amazon_sales GROUP BY product_id HAVING MAX(order_date) >= CURDATE() - INTERVAL 180 DAY ORDER BY SUM(total_revenue) DESC LIMIT 10; 
+SELECT category, SUM(total_revenue) FROM amazon_sales WHERE YEAR(order_date) = 2023 GROUP BY category ORDER BY SUM(total_revenue) DESC LIMIT 5 OFFSET 5;
+SELECT customer_region, SUM(total_revenue) FROM amazon_sales GROUP BY customer_region HAVING COUNT(DISTINCT YEAR(order_date)) >= 2 AND SUM(total_revenue) > 50000;

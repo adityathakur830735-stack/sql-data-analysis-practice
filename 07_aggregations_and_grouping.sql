@@ -1,0 +1,11 @@
+SELECT product_category, SUM(quantity_sold) FROM amazon_sales GROUP BY product_category HAVING SUM(quantity_sold) > 1000; 
+SELECT * FROM amazon_sales WHERE product_category NOT LIKE 'A%' AND product_category NOT LIKE '%n';
+SELECT * FROM amazon_sales WHERE customer_region NOT IN ('Asia', 'North America', 'Europe');
+SELECT * FROM amazon_sales ORDER BY total_revenue LIMIT 20;
+SELECT * FROM amazon_sales ORDER BY total_revenue DESC LIMIT 20 OFFSET 20;
+SELECT * FROM amazon_sales WHERE LENGTH(product_category) = 6; 
+SELECT * FROM amazon_sales WHERE payment_method != 'UPI';
+SELECT customer_region, COUNT(customer_region) FROM amazon_sales GROUP BY customer_region HAVING COUNT(customer_region) > 50;
+SELECT product_category, SUM(total_revenue) FROM amazon_sales GROUP BY product_category HAVING SUM(total_revenue) > 50000;
+SELECT customer_region, AVG(total_revenue) FROM amazon_sales GROUP BY customer_region ORDER BY customer_region DESC LIMIT 3;
+SELECT * FROM amazon_sales ORDER BY total_revenue ASC LIMIT 5;

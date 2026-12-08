@@ -1,0 +1,18 @@
+SELECT * FROM amazon_sales WHERE total_revenue > 2000 AND quantity_sold <= 5;
+SELECT * FROM amazon_sales WHERE total_revenue BETWEEN 1500 AND 2000 AND total_revenue != 2051.45;
+SELECT * FROM amazon_sales WHERE quantity_sold < 3 OR (total_revenue > 2000 AND customer_region = 'Asia');   
+SELECT * FROM amazon_sales WHERE total_revenue <= 1000 AND customer_region != 'Asia';
+SELECT * FROM amazon_sales WHERE product_category LIKE 'S%' AND total_revenue > 2000;
+SELECT * FROM amazon_sales WHERE product_category LIKE '%n' AND customer_region = 'North America';
+SELECT * FROM amazon_sales WHERE product_category LIKE '_____' AND total_revenue < 500;
+SELECT * FROM amazon_sales WHERE product_category LIKE 'F%' AND customer_region != 'Asia';
+SELECT * FROM amazon_sales WHERE customer_region = 'Europe' OR (total_revenue > 2000 AND quantity_sold < 3);
+SELECT * FROM amazon_sales WHERE (customer_region = 'Asia' AND total_revenue > 2000) OR (customer_region = 'North America' AND total_revenue < 500);
+SELECT * FROM amazon_sales WHERE (total_revenue BETWEEN 1500 AND 2000) AND (quantity_sold = 2 OR quantity_sold = 3);
+SELECT * FROM amazon_sales WHERE (total_revenue > 2000 OR quantity_sold > 3) AND customer_region != 'North America';
+SELECT * FROM amazon_sales WHERE NOT (total_revenue < 500 AND customer_region = 'North America');
+SELECT * FROM amazon_sales ORDER BY total_revenue DESC, total_revenue > 2000;
+SELECT * FROM amazon_sales WHERE quantity_sold < 3 ORDER BY customer_region ASC, total_revenue DESC;
+SELECT * FROM amazon_sales WHERE customer_region = 'Asia' ORDER BY total_revenue DESC LIMIT 5;
+SELECT * FROM amazon_sales WHERE customer_region != 'Asia' ORDER BY total_revenue ASC LIMIT 5;
+SELECT * FROM amazon_sales WHERE product_category LIKE 'S%' ORDER BY total_revenue DESC;

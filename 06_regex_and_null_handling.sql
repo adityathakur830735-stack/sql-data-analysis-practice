@@ -1,0 +1,15 @@
+SELECT * FROM amazon_sales WHERE total_revenue <= 0; 
+SELECT * FROM amazon_sales WHERE product_category IS NULL OR product_category = ' ';
+SELECT * FROM amazon_sales WHERE customer_region NOT IN ('Asia', 'North America', 'Europe');
+SELECT * FROM amazon_sales WHERE total_revenue NOT BETWEEN 500 AND 2000;
+SELECT * FROM amazon_sales WHERE quantity_sold = 1 OR quantity_sold > 4;
+SELECT * FROM amazon_sales WHERE product_category LIKE '%a%' AND total_revenue > 2000 AND quantity_sold < 3;
+SELECT * FROM amazon_sales WHERE customer_region = 'North America' AND product_category LIKE '%n' AND total_revenue > 2000;
+SELECT * FROM amazon_sales WHERE customer_region != 'Asia' AND quantity_sold > 3 ORDER BY total_revenue ASC LIMIT 3;
+SELECT * FROM amazon_sales WHERE LENGTH(product_category) = 5;
+SELECT * FROM amazon_sales WHERE product_category IS NULL OR product_category = ' ';
+SELECT * FROM amazon_sales WHERE total_revenue > 2000 AND total_revenue < 2000;
+SELECT * FROM amazon_sales WHERE total_revenue != 0;
+SELECT * FROM amazon_sales WHERE product_category REGEXP '^[AEIOU]';
+SELECT * FROM amazon_sales ORDER BY total_revenue DESC LIMIT 10;
+SELECT * FROM amazon_sales WHERE product_category REGEXP '^[AEIOU]';

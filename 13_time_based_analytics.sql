@@ -1,0 +1,14 @@
+SELECT order_date FROM amazon_sales;
+SELECT * FROM amazon_sales WHERE order_date > '2023-01-01';
+SELECT * FROM amazon_sales WHERE order_date < '2023-01-01';
+SELECT * FROM amazon_sales WHERE order_date = '2023-01-01';
+SELECT YEAR(order_date) FROM amazon_sales;
+SELECT MONTH(order_date) FROM amazon_sales;
+SELECT DAY(order_date) FROM amazon_sales;
+SELECT YEAR(order_date), SUM(total_revenue) FROM amazon_sales GROUP BY YEAR(order_date);
+SELECT MONTH(order_date), SUM(total_revenue) FROM amazon_sales GROUP BY MONTH(order_date);
+SELECT ORDER_DATE, DATEDIFF(CURDATE(), order_date) FROM amazon_sales;
+SELECT MIN(order_date) FROM amazon_sales;
+SELECT MAX(order_date) FROM amazon_sales;
+SELECT ORDER_DATE, total_revenue, SUM(total_revenue) OVER(ORDER BY order_date) FROM amazon_sales; 
+SELECT ORDER_DATE, total_revenue, LAG(total_revenue) OVER(ORDER BY order_date) FROM amazon_sales;
